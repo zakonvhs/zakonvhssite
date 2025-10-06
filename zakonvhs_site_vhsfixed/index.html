@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>zakonvhs — Film. Edit. Capture. Create.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="intro" class="intro">
+    <div class="tape-wrapper">
+      <div class="tape-body"><div class="tape-label">zakonvhs</div></div>
+    </div>
+    <div class="flicker">PLAY ▸</div>
+  </div>
+
+  <div id="site" class="site hidden">
+    <header class="site-header">
+      <img src="assets/logo_transparent.png" alt="zakonvhs logo" class="logo">
+      <nav class="nav">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <h1 class="tagline">Film. Edit. Capture. Create.</h1>
+        <p class="sub">Cinematic work with an analog soul.</p>
+      </section>
+      <section id="portfolio" class="panel portfolio">
+        <div class="tabs">
+          <button class="tab active" data-type="photo">Photo</button>
+          <button class="tab" data-type="video">Video</button>
+        </div>
+        <div id="gallery" class="gallery"></div>
+      </section>
+      <section id="about" class="panel about">
+        <h2>About</h2>
+        <p>I’m a filmmaker focused on visual storytelling, freelance camera work, and editing.</p>
+      </section>
+      <section id="contact" class="panel contact">
+        <h2>Contact</h2>
+        <form id="contactForm" onsubmit="handleContact(event)">
+          <input type="text" name="name" placeholder="Name" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <textarea name="message" rows="5" placeholder="Message" required></textarea>
+          <button type="submit" class="btn vhs">SEND ▶</button>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <small>© <span id="year"></span> zakonvhs — All rights reserved</small>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+    <div class="lightbox-content">
+      <button id="lbClose" class="lb-close">✕</button>
+      <div id="lbMedia" class="lb-media"></div>
+      <div id="lbCaption" class="lb-caption"></div>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const intro=document.getElementById("intro"),site=document.getElementById("site"),lb=document.getElementById("lightbox"),year=document.getElementById("year");
+    if(year)year.textContent=new Date().getFullYear();
+    setTimeout(()=>{intro.style.display="none";lb.style.display="none";site.classList.remove("hidden");},3000);
+    const gallery=document.getElementById("gallery"),items=[
+      {type:"photo",src:"assets/photo1.jpg",title:"Stills — Project A"},
+      {type:"photo",src:"assets/photo2.jpg",title:"Lens Study"},
+      {type:"photo",src:"assets/photo3.jpg",title:"On Set Portrait"},
+      {type:"video",src:"https://www.youtube.com/embed/dQw4w9WgXcQ",title:"Reel — Project A"}
+    ];
+    function renderGallery(filter="photo"){gallery.innerHTML="";items.filter(i=>i.type===filter).forEach(it=>{
+      const el=document.createElement("button");
+      el.className="thumb";
+      el.innerHTML=`<img src="${it.src}" alt="${it.title}"><div class='label'>${it.title}</div>`;
+      el.addEventListener("click",()=>openLightbox(it));
+      gallery.appendChild(el);
+    });}
+    document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+      document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+      btn.classList.add("active");renderGallery(btn.dataset.type);
+    }));renderGallery();
+    const lbMedia=document.getElementById("lbMedia"),lbCaption=document.getElementById("lbCaption"),lbClose=document.getElementById("lbClose");
+    function openLightbox(item){lbMedia.innerHTML="";lbCaption.textContent=item.title;
+      if(item.type==="photo"){const i=document.createElement("img");i.src=item.src;lbMedia.appendChild(i);}
+      else{const v=document.createElement("iframe");v.src=item.src;v.width="100%";v.height="480";v.allow="autoplay";lbMedia.appendChild(v);}
+      lb.classList.remove("hidden");
+    }
+    lbClose.addEventListener("click",()=>lb.classList.add("hidden"));
+    lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.add("hidden");});
+    window.handleContact=e=>{e.preventDefault();alert("Message sent (demo)");e.target.reset();};
+  });
+  </script>
+</body>
+</html>

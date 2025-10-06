@@ -1,0 +1,28 @@
+body{background:#0f1613;color:#bda98a;font-family:Inter,Arial,sans-serif;margin:0}
+.hidden{display:none}
+/* --- VHS INTRO --- */
+.intro{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at center,#0e1310 0%,#000 85%);
+  color:#bda98a;font-family:"Courier New",monospace;text-transform:uppercase;
+  letter-spacing:2px;z-index:9999;overflow:hidden;
+}
+.tape-wrapper{animation:tapeShake 0.25s infinite alternate;transform-origin:center;}
+.flicker{margin-top:1rem;font-size:1.2em;opacity:0.9;animation:flicker 1s infinite;}
+.intro::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.03)0px,rgba(0,0,0,0.05)1px,transparent 2px,transparent 3px);mix-blend-mode:overlay;animation:scanlineMove 8s linear infinite;opacity:0.25;}
+.intro::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.02)0px,rgba(0,0,0,0.02)2px,transparent 3px,transparent 4px);mix-blend-mode:overlay;opacity:0.2;}
+@keyframes tapeShake{0%{transform:translate(0,0)rotate(0);}25%{transform:translate(-0.5px,0.5px)rotate(-0.2deg);}50%{transform:translate(0.5px,-0.5px)rotate(0.2deg);}75%{transform:translate(-1px,0.5px)rotate(-0.1deg);}100%{transform:translate(0.5px,0)rotate(0);}}
+@keyframes flicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;}20%,24%,55%{opacity:0.2;}}
+@keyframes scanlineMove{0%{background-position:0 0;}100%{background-position:0 100%;}}
+.site{opacity:0;transition:opacity 1s ease-in;}
+.site:not(.hidden){opacity:1;}
+.nav a{color:#bda98a;text-decoration:none;margin:0 10px}
+.hero{text-align:center;margin:50px 0}
+.panel{background:#121816;padding:20px;margin:20px 0;border-radius:10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.thumb img{width:100%;border-radius:8px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center}
+.lightbox.hidden{display:none}
+.lb-close{position:absolute;top:10px;right:10px;font-size:20px;background:none;border:none;color:#bda98a}
+.btn.vhs{background:#bda98a;color:#0f1613;padding:10px 20px;border:none;border-radius:8px;cursor:pointer}
